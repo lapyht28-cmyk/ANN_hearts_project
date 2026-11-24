@@ -5,7 +5,7 @@ import pyspiel
 RANKS = "23456789TJQKA"
 SUITS = "CDHS"                      # OpenSpiel action id = rank_index * 4 + suit_index
 SEATS = "NESW"                      # player 0..3
-QS = RANKS.index("Q") * 4 + SUITS.index("S")
+QS = RANKS.index("Q") * 4 + SUITS.index("S") # queen of spades
 PASS_DIRS = ["No Pass", "Left", "Across", "Right"]
 N_FEATURES = 52 + 4 * 52 + 3 * 52 + 4 + 4   # = 424
 
