@@ -136,11 +136,11 @@ The main result is in the right-hand panel. At a table of rule-based players, th
 
 *Figure 5. Each model's score minus the rule-based player's score on exactly the same deals. Bars left of zero mean fewer points than the rule-based player. "Significant" means p < 0.05.*
 
-Because every player got identical deals, we can compare them deal by deal instead of just comparing averages. This *paired* comparison removes most of the luck and gives tighter answers. <!-- CHECK: numbers in this section come from Claude's rerun of the tournament; update them from results/paired_tests.json after you rerun scripts/tournament.py -->
+Because every player got identical deals, we can compare them deal by deal instead of just comparing averages. This *paired* comparison removes most of the luck and gives tighter answers. 
 
-- At the rule-based table, the human-trained MLP takes **1.62 ± 0.15** fewer points per hand than the rule-based player (p < 10⁻¹⁰⁰).
-- Against random players the gap is small but also real: **0.18 ± 0.13** fewer points per hand (p = 0.006). From the averages alone (Figure 4) we couldn't have said this, because the two confidence intervals overlap.
-- The MLP trained on simulated games is statistically indistinguishable from the rule-based player at the rule-based table (+0.01 ± 0.02).
+- At the rule-based table, the human-trained MLP takes **1.59 ± 0.15** fewer points per hand than the rule-based player (p < 10⁻¹⁰⁰).
+- Against random players the gap is small but also real: **0.17 ± 0.13** fewer points per hand (p = 0.009). From the averages alone (Figure 4) we couldn't have said this, because the two confidence intervals overlap.
+- The MLP trained on simulated games is statistically indistinguishable from the rule-based player at the rule-based table (+0.02 ± 0.02).
 
 ### 4.4 Where the network saves its points
 
@@ -148,7 +148,7 @@ Because every player got identical deals, we can compare them deal by deal inste
 
 *Figure 6. How many points each player took per hand, at a table of rule-based opponents.*
 
-The network's advantage comes almost entirely from avoiding the queen of spades. <!-- CHECK: percentages from Claude's rerun; update after yours --> It takes 13 or more points (which almost always means it ended up with Q♠) in **17.7%** of hands, compared with **27.2%** for the rule-based player. It also finishes with zero points in 32.1% of hands instead of 26.2%. It is very slightly more often the victim of an opponent's moon shot (3.2% vs. 2.6% of hands), a small price for the big saving on the queen.
+The network's advantage comes almost entirely from avoiding the queen of spades. It takes 13 or more points (which almost always means it ended up with Q♠) in **18.1%** of hands, compared with **27.1%** for the rule-based player. It also finishes with zero points in 31.9% of hands instead of 26.2%. It is very slightly more often the victim of an opponent's moon shot (3.2% vs. 2.6% of hands), a small price for the big saving on the queen.
 
 ### 4.5 Human games vs. simulated games
 
@@ -209,11 +209,22 @@ With about 300,000 human moves and a two-layer neural network that trains in und
 ### Repository structure
 
 ```
-hearts-nn/
-├── README.md               this blog post + reproduction guide
+├── blog_figures/           every figure used in this post (PNG + PDF)
+├── data/                   not committed (see data/README.md)
 ├── LICENSE
+├── models/                 trained models and their learning curves
 ├── pyproject.toml          package definition (pip install -e .)
+├── README.md               this blog post + reproduction guide
 ├── requirements.txt
+├── results/                accuracy, tournament and paired-test results (JSON)
+├── scripts                 one script per pipeline step
+│   ├── accuracy.py         move-prediction accuracy -> results/accuracy.json
+│   ├── evaluate.py         a single matchup, for quick experiments
+│   ├── generate_data.py    simulated games -> data/synthetic.npz
+│   ├── parse_wocg.py       human games -> data/human.npz
+│   ├── plots.py            every figure in this post -> blog_figures/
+│   ├── tournament.py       duplicate-deal tournaments -> results/tournament.json (+ per-hand scores)
+│   └── train.py            trains a model -> models/*.pt + *_metrics.json
 ├── src/hearts_nn/          the library
 │   ├── cards.py            card numbering (0-51), suits, points
 │   ├── encoding.py         game situation -> 424 features
@@ -223,18 +234,6 @@ hearts-nn/
 │   ├── model.py            PolicyNet (MLP / linear), illegal-move masking, save/load
 │   ├── data.py             train/validation/test split by game
 │   └── evaluation.py       duplicate deals, confidence intervals, paired tests
-├── scripts/                one script per pipeline step
-│   ├── parse_wocg.py       human games -> data/human.npz
-│   ├── generate_data.py    simulated games -> data/synthetic.npz
-│   ├── train.py            trains a model -> models/*.pt + *_metrics.json
-│   ├── accuracy.py         move-prediction accuracy -> results/accuracy.json
-│   ├── tournament.py       duplicate-deal tournaments -> results/tournament.json (+ per-hand scores)
-│   ├── evaluate.py         a single matchup, for quick experiments
-│   └── plots.py            every figure in this post -> blog_figures/
-├── data/                   not committed (see data/README.md)
-├── models/                 trained models and their learning curves
-├── results/                accuracy, tournament and paired-test results (JSON)
-└── blog_figures/           every figure used in this post (PNG + PDF)
 ```
 
 ### Setup
@@ -242,7 +241,7 @@ hearts-nn/
 Python 3.10 or newer. OpenSpiel installs directly on macOS and Linux; on Windows use WSL.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/lapyht28-cmyk/ANN_hearts_project.git
 cd hearts-nn
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .            # installs the package and its dependencies

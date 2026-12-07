@@ -1,0 +1,50 @@
+{
+ "human_linear vs rule-based (random table)": {
+  "mean_diff": 0.014875,
+  "ci95": 0.12766537977299794,
+  "p_value": 0.8193582613805439,
+  "n_deals": 2000
+ },
+ "human_mlp vs rule-based (random table)": {
+  "mean_diff": -0.173625,
+  "ci95": 0.13006090918695273,
+  "p_value": 0.00888351016646112,
+  "n_deals": 2000
+ },
+ "synthetic_linear vs rule-based (random table)": {
+  "mean_diff": 0.622125,
+  "ci95": 0.08879870059860955,
+  "p_value": 6.549625905126735e-43,
+  "n_deals": 2000
+ },
+ "synthetic_mlp vs rule-based (random table)": {
+  "mean_diff": 0.240125,
+  "ci95": 0.04490033448657151,
+  "p_value": 1.0451740712427623e-25,
+  "n_deals": 2000
+ },
+ "human_linear vs rule-based (rule table)": {
+  "mean_diff": -0.81,
+  "ci95": 0.15594232980532438,
+  "p_value": 2.4184864884182557e-24,
+  "n_deals": 2000
+ },
+ "human_mlp vs rule-based (rule table)": {
+  "mean_diff": -1.586875,
+  "ci95": 0.14885480194880885,
+  "p_value": 5.984344407207291e-97,
+  "n_deals": 2000
+ },
+ "synthetic_linear vs rule-based (rule table)": {
+  "mean_diff": 0.453625,
+  "ci95": 0.07685950569900672,
+  "p_value": 5.99141363651146e-31,
+  "n_deals": 2000
+ },
+ "synthetic_mlp vs rule-based (rule table)": {
+  "mean_diff": 0.020875,
+  "ci95": 0.015152349759661683,
+  "p_value": 0.006928920943641102,
+  "n_deals": 2000
+ }
+}
