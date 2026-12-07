@@ -1,0 +1,5 @@
+# Versions used to produce the results in this repository
+open_spiel==2.0.2
+numpy>=1.24
+torch>=2.0
+matplotlib>=3.7

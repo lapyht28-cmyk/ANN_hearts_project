@@ -1,0 +1,14 @@
+{
+ "human test: chance (random legal card)": 0.2700115248902008,
+ "human test: rule-based agent": 0.499726819861803,
+ "human test: human_linear": 0.6318817290695806,
+ "human test: human_mlp": 0.6673308693556163,
+ "human test: synthetic_linear": 0.4149445605013659,
+ "human test: synthetic_mlp": 0.4862927848304676,
+ "synthetic test: chance (random legal card)": 0.3006120708923193,
+ "synthetic test: rule-based agent": 1.0,
+ "synthetic test: human_linear": 0.4453767410639369,
+ "synthetic test: human_mlp": 0.468602114448733,
+ "synthetic test: synthetic_linear": 0.8935056217486156,
+ "synthetic test: synthetic_mlp": 0.9956368518207753
+}

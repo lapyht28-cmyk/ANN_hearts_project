@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hearts-nn"
+version = "1.0.0"
+description = "Learning to play the card game Hearts with neural networks"
+authors = [{ name = "Luke Pyhtila" }, { name = "Travis Yudell" }]
+requires-python = ">=3.10"
+dependencies = ["open_spiel>=1.5", "numpy>=1.24", "torch>=2.0", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,50 @@
+{
+ "random vs random": {
+  "mean": 6.578,
+  "ci95": 0.15048611767601686
+ },
+ "rule vs random": {
+  "mean": 2.206125,
+  "ci95": 0.109713259545038
+ },
+ "models/human_linear.pt vs random": {
+  "mean": 2.221,
+  "ci95": 0.10942021249202545
+ },
+ "models/human_mlp.pt vs random": {
+  "mean": 2.0325,
+  "ci95": 0.10602742635162847
+ },
+ "models/synthetic_linear.pt vs random": {
+  "mean": 2.82825,
+  "ci95": 0.11580754155229916
+ },
+ "models/synthetic_mlp.pt vs random": {
+  "mean": 2.44625,
+  "ci95": 0.1103514615770335
+ },
+ "random vs rule": {
+  "mean": 12.81075,
+  "ci95": 0.18309541506244084
+ },
+ "rule vs rule": {
+  "mean": 6.955,
+  "ci95": 0.16984417150729667
+ },
+ "models/human_linear.pt vs rule": {
+  "mean": 6.145,
+  "ci95": 0.16084726744648165
+ },
+ "models/human_mlp.pt vs rule": {
+  "mean": 5.368125,
+  "ci95": 0.15682275116926395
+ },
+ "models/synthetic_linear.pt vs rule": {
+  "mean": 7.408625,
+  "ci95": 0.171557601179959
+ },
+ "models/synthetic_mlp.pt vs rule": {
+  "mean": 6.975875,
+  "ci95": 0.1698750116735739
+ }
+}
